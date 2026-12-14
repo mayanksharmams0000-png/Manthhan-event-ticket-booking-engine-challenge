@@ -63,6 +63,9 @@ def test_upi_payment_valid_vpa_succeeds():
     assert result.success is True
     assert result.transaction_id
 
+    with pytest.raises(PaymentError):
+        upi.refund("")
+
 
 @pytest.mark.business
 def test_upi_payment_rejects_invalid_vpa():
@@ -84,6 +87,7 @@ def test_netbanking_payment_valid_bank_succeeds():
     result = NetBankingPayment("HDFC").pay(75.0)
     assert result.success is True
     assert result.transaction_id
+    
 
 
 @pytest.mark.business
@@ -111,3 +115,5 @@ def test_payment_service_confirms_booking_via_method(store, payment_service):
     payment_service.process_payment(booking.id, 100.0, method=card)
 
     assert booking.status == BookingStatus.CONFIRMED
+
+   
